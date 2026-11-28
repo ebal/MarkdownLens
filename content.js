@@ -85,7 +85,10 @@
     FORBID_TAGS: ["form", "button", "select", "textarea"],
     FORBID_ATTR: ["formaction"],
   };
-  const html = DOMPurify.sanitize(marked.parse(body), PURIFY);
+  // Sanitized markup goes into the page as DOM nodes (DOMPurify returns a
+  // fragment), never through innerHTML.
+  const setSanitized = (node, markup, config = PURIFY) =>
+    node.replaceChildren(DOMPurify.sanitize(markup, { ...config, RETURN_DOM_FRAGMENT: true }));
 
   const el = (tag, props = {}, children = []) => {
     const n = document.createElement(tag);
@@ -103,7 +106,7 @@
     article.append(details);
   }
   const content = el("div");
-  content.innerHTML = html;
+  setSanitized(content, marked.parse(body));
   for (const input of content.querySelectorAll('input:not([type="checkbox"])')) input.remove();
   article.append(...content.childNodes);
 
@@ -179,9 +182,9 @@
       if (noHighlight) {
         /* plain source */
       } else if (lang && hljs.getLanguage(lang)) {
-        code.innerHTML = hljs.highlight(code.textContent, { language: lang }).value;
+        setSanitized(code, hljs.highlight(code.textContent, { language: lang }).value, {});
       } else {
-        code.innerHTML = hljs.highlightAuto(code.textContent).value;
+        setSanitized(code, hljs.highlightAuto(code.textContent).value, {});
       }
       code.classList.add("hljs");
     } catch (_) {
@@ -338,12 +341,11 @@
   // before it is shown; re-parsing the markup also drops those handlers.
   // Mermaid draws its labels as HTML inside <foreignObject>; DOMPurify only
   // keeps that HTML (still sanitized) when foreignObject is an integration point.
-  const sanitizeSvg = (markup) =>
-    DOMPurify.sanitize(markup, {
-      ...PURIFY,
-      ADD_TAGS: ["foreignObject"],
-      HTML_INTEGRATION_POINTS: { foreignobject: true },
-    });
+  const SVG_PURIFY = {
+    ...PURIFY,
+    ADD_TAGS: ["foreignObject"],
+    HTML_INTEGRATION_POINTS: { foreignobject: true },
+  };
   // flowchart.js and js-sequence-diagrams draw with Raphael; they need the
   // element in the document to measure text, so run after the page shell.
   for (const d of diagrams) {
@@ -351,7 +353,7 @@
     try {
       if (d.kind === "flowchart") flowchart.parse(d.src).drawSVG(d.box);
       else Diagram.parse(d.src).drawSVG(d.box, { theme: "simple" });
-      d.box.innerHTML = sanitizeSvg(d.box.innerHTML);
+      setSanitized(d.box, d.box.innerHTML, SVG_PURIFY);
     } catch (err) {
       showError(d, err);
     }
@@ -411,7 +413,7 @@
       if (run !== mermaidRun) return; // the theme changed again; a newer run takes over
       try {
         const svg = await renderInFrame(d.src, dark);
-        if (run === mermaidRun) d.box.innerHTML = sanitizeSvg(svg);
+        if (run === mermaidRun) setSanitized(d.box, svg, SVG_PURIFY);
       } catch (err) {
         showError(d, err);
       }
