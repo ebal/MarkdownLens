@@ -13,6 +13,7 @@ different is a bug.
 **Page checks**
 
 - [ ] The tab title is **Markdown Lens manual test** (from the front matter, not the file name).
+- [ ] The tab shows the Markdown Lens icon instead of the browser's plain page icon.
 - [ ] A collapsed **Front matter** block is at the top; it opens to show the YAML.
 - [ ] Top right: **Contents**, **Raw** and the theme button.
 - [ ] `t` toggles the table of contents, `r` toggles raw Markdown, `d` cycles Auto → Light → Dark.

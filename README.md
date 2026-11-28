@@ -29,6 +29,7 @@ https://github.com/user-attachments/assets/96f5944e-14f9-463b-9d3e-32877c473feb
 - Table of contents sidebar built from the headings (`t` toggles it).
 - Raw Markdown view (`r` toggles between rendered and raw).
 - Heading anchors, so `file.md#some-heading` links work.
+- The tab shows the Markdown Lens icon, so you can tell a rendered file from plain text.
 - YAML/TOML front matter (Hugo, Jekyll) is hidden in a collapsible block, and its `title` becomes the tab title.
 - Relative links and images work, because the page keeps the file's own URL.
 - Raw HTML inside the Markdown is sanitized with [DOMPurify](https://github.com/cure53/DOMPurify) before display,

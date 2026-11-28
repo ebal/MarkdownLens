@@ -17,6 +17,8 @@
   // the page's localStorage, which belongs to the website. Start reading them
   // now; the page waits for them just before it is replaced.
   const PREF_KEYS = ["mdv-theme", "mdv-toc"];
+  const FAVICON =
+    "data:image/png;base64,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";
   const prefsLoaded = new Promise((resolve) => {
     try {
       chrome.storage.local.get(PREF_KEYS, (result) => resolve(result || {}));
@@ -238,6 +240,13 @@
   const firstH1 = article.querySelector("h1");
   document.title =
     (fmTitle && fmTitle[1]) || (firstH1 && firstH1.textContent.replace(/^#/, "").trim()) || fileName;
+
+  // Show the Markdown Lens icon in the tab, so a rendered file is easy to tell
+  // apart from plain text. It is inlined (icons/icon32.png, base64) rather than
+  // loaded from the extension, so no extra file has to be web-accessible.
+  // Regenerate with: base64 -w0 icons/icon32.png
+  for (const old of head.querySelectorAll('link[rel~="icon"]')) old.remove();
+  head.append(el("link", { rel: "icon", type: "image/png", sizes: "32x32", href: FAVICON }));
 
   // Versions up to 0.2.3 kept these settings in the page's localStorage: move
   // them to extension storage once, and remove them from the website's storage.
