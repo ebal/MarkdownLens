@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/96f5944e-14f9-463b-9d3e-32877c473feb
 ### Requirements
 
 - A Chromium-based browser with Manifest V3 support (Brave, Chrome, Chromium, Edge),
-  or Firefox / LibreWolf 140 or newer.
+  or Firefox / LibreWolf 140 or newer (Firefox for Android 142 or newer).
 
 ### Download
 
