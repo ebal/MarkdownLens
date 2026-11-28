@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-11-28
+
+### Changed
+
+- Rendered Markdown, highlighted code and diagrams are inserted into the page as sanitized DOM nodes instead of through `innerHTML`, which also clears the Mozilla add-on linter's warnings for Markdown Lens's own code. Highlighted code is now sanitized too.
+- Rewritten addons.mozilla.org description, and reviewer notes that explain the linter warnings in the bundled libraries.
+
+### Fixed
+
+- Mozilla's add-on linter warning about Firefox for Android: the manifest now requires Firefox for Android 142, the first version that supports the data collection declaration.
+
 ## [0.2.6] - 2026-11-28
 
 ### Added
@@ -114,7 +125,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Table of contents sidebar and raw Markdown view, with `t` and `r` shortcuts.
 - Heading anchors and front matter handling.
 
-[unreleased]: https://github.com/ebal/MarkdownLens/compare/v0.2.6...HEAD
+[unreleased]: https://github.com/ebal/MarkdownLens/compare/v0.2.7...HEAD
+[0.2.7]: https://github.com/ebal/MarkdownLens/compare/v0.2.6...v0.2.7
 [0.2.6]: https://github.com/ebal/MarkdownLens/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/ebal/MarkdownLens/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/ebal/MarkdownLens/compare/v0.2.3...v0.2.4
