@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-11-28
+
 ### Added
 
+- The tab of a rendered Markdown file shows the Markdown Lens icon, so you can see at a glance that the extension rendered it.
 - README: link to the Markdown Lens listing on addons.mozilla.org.
+- A longer addons.mozilla.org description that explains how to use the extension.
 
 ### Changed
 
@@ -110,7 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Table of contents sidebar and raw Markdown view, with `t` and `r` shortcuts.
 - Heading anchors and front matter handling.
 
-[unreleased]: https://github.com/ebal/MarkdownLens/compare/v0.2.5...HEAD
+[unreleased]: https://github.com/ebal/MarkdownLens/compare/v0.2.6...HEAD
+[0.2.6]: https://github.com/ebal/MarkdownLens/compare/v0.2.5...v0.2.6
 [0.2.5]: https://github.com/ebal/MarkdownLens/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/ebal/MarkdownLens/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/ebal/MarkdownLens/compare/v0.2.2...v0.2.3
